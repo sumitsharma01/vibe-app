@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vibe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="petals"></div>
+
+<div class="container">
+
+    <h1 class="logo">Vibe</h1>
+    <p class="tagline">I help you understand the vibe of places</p>
+
+    <!-- AI CHAT 1 -->
+    <div class="card" id="q1">
+        <p>👋 Hey, I’m Vibe. What should I call you?</p>
+        <input id="nameInput" placeholder="Type your name...">
+        <button onclick="nextQ()">Next</button>
+    </div>
+
+    <!-- AI CHAT 2 -->
+    <div class="card hidden" id="q2">
+        <p id="dynamicText"></p>
+
+        <div class="tags">
+            <div class="tag" onclick="toggle(this)">Calm</div>
+            <div class="tag" onclick="toggle(this)">Social</div>
+            <div class="tag" onclick="toggle(this)">Adventurous</div>
+            <div class="tag" onclick="toggle(this)">Introvert</div>
+            <div class="tag" onclick="toggle(this)">Careful</div>
+            <div class="tag" onclick="toggle(this)">Spontaneous</div>
+        </div>
+
+        <button onclick="finish()">Continue</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    /* soft split background */
+    background: linear-gradient(
+        135deg,
+        #ffe4ec 0%,
+        #ffe4ec 50%,
+        #ffffff 50%,
+        #ffffff 100%
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #111827;
+
+}
+
+.container {
+    width: 360px;
+    position: relative;
+    z-index: 2;
+}
+
+/* CARD = AI CHAT BUBBLE STYLE */
+.card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,0,0,0.05);
+
+    padding: 22px;
+    border-radius: 18px;
+
+    margin-top: 15px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+
+    animation: fadeIn 0.5s ease;
+}
+
+/* LOGO */
+.logo {
+    text-align: center;
+    font-size: 44px;
+    font-weight: bold;
+
+    background: linear-gradient(
+        90deg,
+        #ff4d4d,
+        #ffb84d,
+        #fff94d,
+        #4dff88,
+        #4dd2ff,
+        #7a4dff,
+        #ff4df2
+    );
+
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: rainbowFlow 6s ease infinite;
+}
+
+.tagline {
+    text-align: center;
+    opacity: 0.6;
+    color: #6b7280;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    margin-top: 10px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    background: linear-gradient(90deg, #38bdf8, #6366f1);
+    color: black;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+/* TAGS */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.tag {
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tag.selected {
+    background: #38bdf8;
+    color: black;
+    transform: scale(1.05);
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden {
+    display: none;
+}
+
+.petals {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* individual petal */
+.petal {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, #ffb6c1, #ff69b4);
+    border-radius: 50% 50% 50% 0;
+    opacity: 0.7;
+
+    animation: fall linear infinite;
+}
+
+/* falling animation */
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
